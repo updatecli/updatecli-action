@@ -1,5 +1,5 @@
-name: "Update README installation instruction"
-pipelineid: "updatecli_gha"
+name: "docs(readme): update installation instructions"
+pipelineid: "readme"
 
 labels:
   monitor: active
@@ -8,7 +8,6 @@ labels:
 
 actions:
   default:
-    title: 'docs: Update README installation instruction'
     kind: github/pullrequest
     spec:
       merge:
@@ -69,7 +68,7 @@ targets:
   # line, so a tracked reference does not have to sit at the end of its line.
   # A digest pinned reference (:X.Y.Z@sha256:...) needs its own pattern.
   version-updatecli-action:
-    name: 'docs: update issue template with Updatecli gha version to {{ source "version-updatecli-action" }}'
+    name: 'docs: update updatecli/updatecli-action version in README to {{ source "version-updatecli-action" }}'
     disablesourceinput: true
     kind: file
     spec:
@@ -79,7 +78,7 @@ targets:
     scmid: default
 
   version-actions-checkout:
-    name: 'docs: update issue template with actions/checkout gha version to {{ source "version-actions-checkout" }}'
+    name: 'docs: update actions/checkout version in README to {{ source "version-actions-checkout" }}'
     disablesourceinput: true
     kind: file
     spec:
