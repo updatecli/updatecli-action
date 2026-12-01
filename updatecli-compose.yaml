@@ -10,30 +10,27 @@ policies:
       - updatecli/updatecli.d/
 
   - name: Update Updatecli policies
-    policy: ghcr.io/updatecli/policies/updatecli/autodiscovery:0.9.0@sha256:67026697434a99f6e01a662caa662e8ed02e39e8abf8f7399ab673d113abb360
+    id: updatecli-policies
+    policy: ghcr.io/updatecli/policies/autodiscovery/updatecli:0.12.0@sha256:6b53297d62350862ce1205fc183539c985464b97678404f7da9c133a442b0576
     valuesinline:
-      pipeline:
-        labels:
-          ecosystem: "updatecli"
-          monitor: active
-
-  - name: Handle Updatecli version in GitHub action
-    policy: ghcr.io/updatecli/policies/updatecli/githubaction:0.10.0@sha256:666a807c7e1f260fa3d9357fd2b60c57f5dedbd6f29f97b6f82d882ed4058608
-    valuesinline:
+      pipelineid: updatecli-policies
       pipeline:
         labels:
           ecosystem: "updatecli"
           monitor: active
 
   - name: NPM autodiscovery
-    policy: ghcr.io/updatecli/policies/npm/autodiscovery:0.13.0@sha256:a6ae41383d6e0ebd8a139b44f441134b9a6e881aa30393e1298529d73df27d83
+    id: npm
+    policy: ghcr.io/updatecli/policies/autodiscovery/npm:0.15.0@sha256:bc234ac791a29291b708a870a578c1d18e8f18faf5d421ebdacea2f50a75563c
     valuesinline:
-      automerge: true
+      pipelineid: npm
+      merge:
+        strategy: auto
       groupby: individual
       spec:
         ignoreversionconstraints: true
         # Bundled in dist/, handled by updatecli/updatecli.d/npm-dist.yaml
-        ignore:
+        ignore: &npm-dist-bundled
           - packages:
               "@actions/core": ""
               "@actions/exec": ""
@@ -42,12 +39,14 @@ policies:
               "@vercel/ncc": ""
 
   - name: NPM vulnerability
-    id: npm_vulnerability
-    policy: ghcr.io/updatecli/policies/npm/autodiscovery:0.13.0@sha256:a6ae41383d6e0ebd8a139b44f441134b9a6e881aa30393e1298529d73df27d83
+    id: npm-vulnerability
+    policy: ghcr.io/updatecli/policies/autodiscovery/npm:0.15.0@sha256:bc234ac791a29291b708a870a578c1d18e8f18faf5d421ebdacea2f50a75563c
     valuesinline:
-      pipelineid: "npm/vulnerability"
+      pipelineid: npm-vulnerability
       groupby: individual
       spec:
+        # Same exclusions as the entry above: bumping these requires rebuilding dist/
+        ignore: *npm-dist-bundled
         vulnerability:
           minseverity: "high"
       pipeline:
@@ -58,32 +57,16 @@ policies:
           monitor: active
 
   - name: Handle Nodejs version in githubaction
+    id: nodejs-githubaction
     policy: ghcr.io/updatecli/policies/nodejs/githubaction:0.12.0@sha256:9bd7725a2f31dc104bb8086458febb7fce9d66347dff560ba3d45053d97d9b19
     valuesinline:
+      pipelineid: nodejs-githubaction
       versionpattern: "~24"
-      automerge: true
+      merge:
+        strategy: auto
 
   - name: Handle GitHub action version update
+    id: githubaction
     policy: ghcr.io/updatecli/policies/autodiscovery/githubaction:0.5.0@sha256:7dd97c132950994dc3fb89e0bc77037358e9168d8e6980705b2a06e444270626
-
-  - name: Configure Updatecli workflows
-    id: updatecli
-    policy: ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.3.0@sha256:fd4a504b762f5b6493947985759f8be93f9bfc22175cddbdd4a41e77fc03b414
     valuesinline:
-      gha:
-        npm:
-          enabled: true
-        udash:
-          enabled: true
-        update:
-          cron: "0 3 * * *"
-          matrix:
-            - target_name: "existing pipelines"
-              apply_args: "--existing-only=true"
-            - target_name: "monitored pipelines"
-              apply_args: "--labels=monitor:active"
-      pipeline:
-        labels:
-          ecosystem: "updatecli"
-          policy: scaffold
-          monitor: active
+      pipelineid: githubaction
