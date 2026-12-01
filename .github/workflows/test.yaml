@@ -38,4 +38,4 @@ jobs:
       - name: Install Updatecli
         uses: ./
       - name: Test local action without install-only
-        run: updatecli diff --config testdata/updatecli.d/test.yaml
+        run: updatecli pipeline diff --config testdata/updatecli.d/test.yaml

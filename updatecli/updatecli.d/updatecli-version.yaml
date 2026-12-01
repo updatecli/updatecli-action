@@ -1,5 +1,8 @@
-name: "deps: bump updatecli version"
-pipelineid: "updatecli_action_version"
+name: "deps(updatecli): bump updatecli version"
+pipelineid: "updatecli-version"
+
+# Moves the action to the latest Updatecli release in one pull request:
+# default version in the code and tests, rebuilt dist/, and the version used by our workflows.
 
 labels:
   ecosystem: updatecli
@@ -10,27 +13,26 @@ actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: 'deps: update updatecli version to {{ source "updatecli" }}'
-      automerge: true
+      title: 'deps(updatecli): bump updatecli version to {{ source "updatecli" }}'
+      merge:
+        strategy: auto
       mergemethod: "squash"
       usetitleforautomerge: true
       reviewers:
         - "updatecli/core"
       labels:
-        - "dependencies"
-        - "updatecli"
+        - "enhancement"
     scmid: "default"
 scms:
   default:
     kind: "github"
     spec:
       branch: "{{ .scm.branch }}"
-      email: " {{ .scm.email }}"
+      email: "{{ .scm.email }}"
       owner: "{{ .scm.owner }}"
       repository: "{{ .scm.repository }}"
       user: "{{ .scm.user }}"
       commitusingapi: true
-    disabled: false
 sources:
   updatecli:
     name: "Get latest updatecli version"
@@ -58,6 +60,18 @@ targets:
       file: "tests/main.test.js"
       matchpattern: "const DEFAULT_VERSION = (.+)"
       replacepattern: 'const DEFAULT_VERSION = `{{ source "updatecli" }}`'
+    scmid: "default"
+    sourceid: "updatecli"
+
+  workflows:
+    name: 'deps: bump updatecli version used by GitHub workflows to {{ source "updatecli" }}'
+    kind: "yaml"
+    spec:
+      engine: "yamlpath"
+      files:
+        - ".github/workflows/*"
+      searchpattern: true
+      key: '$.jobs.*.steps[?(@.uses =~ /^updatecli\/updatecli-action/)].with.version'
     scmid: "default"
     sourceid: "updatecli"
 

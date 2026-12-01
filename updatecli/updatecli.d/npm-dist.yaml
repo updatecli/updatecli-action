@@ -1,5 +1,5 @@
-name: "deps: bump npm packages bundled in dist"
-pipelineid: "npm_dist_dependencies"
+name: "deps(npm): bump npm packages bundled in dist"
+pipelineid: "npm-dist"
 
 # These packages end up in dist/index.js, so bumping them requires rebuilding dist/.
 # The npm autodiscovery policy can't do that, so they are excluded from it in
@@ -13,7 +13,6 @@ actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: "deps: bump npm packages bundled in dist"
       merge:
         strategy: auto
       mergemethod: "squash"
