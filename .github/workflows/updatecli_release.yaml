@@ -20,7 +20,7 @@ jobs:
       - name: "Setup updatecli"
         uses: "updatecli/updatecli-action@31fd7444d8787ff461dc389ce9e89eb71a187ee3" # v3.12.0
         with:
-          version: "v0.125.0"
+          version: "v0.126.0"
       - name: "Run updatecli only on Updatecli release event"
         run: updatecli compose apply --clean-git-branches=true --labels="release:updatecli" --experimental
         env:
