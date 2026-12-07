@@ -21,7 +21,7 @@ policies:
 
   - name: NPM autodiscovery
     id: npm
-    policy: ghcr.io/updatecli/policies/autodiscovery/npm:0.15.0@sha256:bc234ac791a29291b708a870a578c1d18e8f18faf5d421ebdacea2f50a75563c
+    policy: ghcr.io/updatecli/policies/autodiscovery/npm:0.16.0@sha256:c6822ea62ba20ab65d5dbae4357c474d90a72fcacc6713e7f35a62c734b9ef12
     valuesinline:
       pipelineid: npm
       merge:
