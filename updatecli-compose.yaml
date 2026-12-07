@@ -58,7 +58,7 @@ policies:
 
   - name: Handle Nodejs version in githubaction
     id: nodejs-githubaction
-    policy: ghcr.io/updatecli/policies/nodejs/githubaction:0.12.0@sha256:9bd7725a2f31dc104bb8086458febb7fce9d66347dff560ba3d45053d97d9b19
+    policy: ghcr.io/updatecli/policies/nodejs/githubaction:0.13.0@sha256:ce8480138a35b05f8fe8b89e0e68bd424b480c8c8e0baf5d0c82d5207a871194
     valuesinline:
       pipelineid: nodejs-githubaction
       versionpattern: "~24"
